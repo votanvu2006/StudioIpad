@@ -4,7 +4,7 @@ Giao diện cảm ứng để bật máy bàn Ubuntu, cấp điện cho bộ s�
 
 ## Cài đặt
 
-1. Trong Home Assistant, thêm tích hợp **Wake on LAN**, ổ cắm thông minh và Yeelight. Gán entity ID cho ổ cắm là `switch.studio_laptop_charger` và cho đèn là `light.studio_yeelight`. Tích hợp Yeelight trực tiếp cần mẫu tương thích có LAN Control.
+1. Trong Home Assistant, thêm tích hợp **Wake on LAN**. Bạn có thể thử máy bàn ngay ở giai đoạn này.
 2. Sao chép `dashboard.yaml` và `studio-package.yaml` vào thư mục chứa `configuration.yaml`. Thêm hai khóa trong `secrets.example.yaml` vào `secrets.yaml`, rồi thay bằng MAC và địa chỉ broadcast thực tế. Giữ các giá trị này trong cấu hình cài đặt của bạn.
 3. Gộp cấu hình dưới đây vào `configuration.yaml`. Nếu đã có `homeassistant:`, `lovelace:` hoặc các mục con tương ứng thì thêm vào cấu trúc đang có.
 
@@ -24,6 +24,10 @@ lovelace:
 ```
 
 4. Kiểm tra cấu hình và khởi động lại Home Assistant. Mở **Studio** từ thanh bên trên iPad. Có thể dùng **Share → Add to Home Screen** trong Safari để mở nhanh.
+
+## Thêm laptop và đèn
+
+Thêm ổ cắm thông minh và Yeelight khi các thiết bị sẵn sàng. Gán entity ID là `switch.studio_laptop_charger` cho ổ cắm và `light.studio_yeelight` cho đèn. Tích hợp Yeelight trực tiếp cần mẫu tương thích có LAN Control. Dashboard hiện nút của từng thiết bị khi Home Assistant nhận được trạng thái bật hoặc tắt. Nút **Bật Studio** hiện khi cả hai đều sẵn sàng.
 
 ## Thử thiết bị
 

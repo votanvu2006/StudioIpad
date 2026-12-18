@@ -12,6 +12,13 @@ views:
             name: Bật Studio
             icon: mdi:power
             color: teal
+            visibility:
+              - condition: state
+                entity: switch.studio_laptop_charger
+                state: ["on", "off"]
+              - condition: state
+                entity: light.studio_yeelight
+                state: ["on", "off"]
             hide_state: true
             grid_options:
               columns: 12
@@ -25,6 +32,9 @@ views:
             entity: script.studio_desktop
             name: Bật máy bàn
             icon: mdi:desktop-tower
+            grid_options:
+              columns: 12
+              rows: 2
             hide_state: true
             tap_action:
               action: perform-action
@@ -33,6 +43,10 @@ views:
             entity: script.studio_laptop
             name: Bật laptop
             icon: mdi:laptop
+            visibility:
+              - condition: state
+                entity: switch.studio_laptop_charger
+                state: ["on", "off"]
             hide_state: true
             tap_action:
               action: perform-action
@@ -41,5 +55,9 @@ views:
             entity: light.studio_yeelight
             name: Đèn màn hình
             icon: mdi:desk-lamp
+            visibility:
+              - condition: state
+                entity: light.studio_yeelight
+                state: ["on", "off"]
             tap_action:
               action: toggle
