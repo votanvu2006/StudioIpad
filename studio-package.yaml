@@ -1,0 +1,34 @@
+script:
+  studio_desktop:
+    alias: Bật máy bàn
+    sequence:
+      - action: wake_on_lan.send_magic_packet
+        data:
+          mac: !secret studio_desktop_mac
+          broadcast_address: !secret studio_desktop_broadcast
+          broadcast_port: 9
+
+  studio_laptop:
+    alias: Bật laptop
+    sequence:
+      - if:
+          - condition: state
+            entity_id: switch.studio_laptop_charger
+            state: "off"
+        then:
+          - action: switch.turn_on
+            target:
+              entity_id: switch.studio_laptop_charger
+        else:
+          - stop: Ổ sạc cần online và ở trạng thái tắt trước khi bật laptop.
+            error: true
+
+  studio_start:
+    alias: Bật Studio
+    sequence:
+      - parallel:
+          - action: script.studio_desktop
+          - action: script.studio_laptop
+          - action: light.turn_on
+            target:
+              entity_id: light.studio_yeelight

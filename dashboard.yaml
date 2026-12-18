@@ -1,0 +1,45 @@
+title: Studio
+views:
+  - title: Studio
+    path: studio
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: tile
+            entity: script.studio_start
+            name: Bật Studio
+            icon: mdi:power
+            color: teal
+            hide_state: true
+            grid_options:
+              columns: 12
+              rows: 2
+            tap_action:
+              action: perform-action
+              perform_action: script.studio_start
+      - type: grid
+        cards:
+          - type: tile
+            entity: script.studio_desktop
+            name: Bật máy bàn
+            icon: mdi:desktop-tower
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: script.studio_desktop
+          - type: tile
+            entity: script.studio_laptop
+            name: Bật laptop
+            icon: mdi:laptop
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: script.studio_laptop
+          - type: tile
+            entity: light.studio_yeelight
+            name: Đèn màn hình
+            icon: mdi:desk-lamp
+            tap_action:
+              action: toggle
