@@ -29,6 +29,21 @@ lovelace:
 
 Thêm ổ cắm thông minh và Yeelight khi các thiết bị sẵn sàng. Gán entity ID là `switch.studio_laptop_charger` cho ổ cắm và `light.studio_yeelight` cho đèn. Tích hợp Yeelight trực tiếp cần mẫu tương thích có LAN Control. Dashboard hiện nút của từng thiết bị khi Home Assistant nhận được trạng thái bật hoặc tắt. Nút **Bật Studio** hiện khi cả hai đều sẵn sàng.
 
+## Lưu Wake-on-LAN trên Ubuntu
+
+Nếu cổng Ethernet hỗ trợ chế độ `g` nhưng báo `Wake-on: d` sau khi khởi động, lưu chế độ magic packet trong cấu hình NetworkManager. Thay `enp1s0` bằng tên cổng Ethernet của máy nếu cần.
+
+```bash
+profile="$(nmcli -g GENERAL.CONNECTION device show enp1s0)"
+sudo nmcli connection modify "$profile" 802-3-ethernet.wake-on-lan magic
+sudo ethtool -s enp1s0 wol g
+sudo ethtool enp1s0 | grep -i 'wake-on'
+```
+
+Sau khi bật lại từ Shutdown, chạy lại lệnh kiểm tra. Kết quả `Wake-on: g` xác nhận cấu hình đã được áp dụng ở lần khởi động đó.
+
+Trên iPad Gen 7, nút **Bật máy bàn** đã được thử thành công với MSI B460M-A PRO chạy Ubuntu từ cả Suspend và Shutdown.
+
 ## Thử thiết bị
 
 - **Máy bàn**. Xác nhận Ubuntu báo `Wake-on: g` trên cổng LAN. Bấm **Bật máy bàn** khi máy đang Suspend rồi thử lại từ Shutdown. Lệnh gửi gói WoL không đo máy đã khởi động hay chưa.
